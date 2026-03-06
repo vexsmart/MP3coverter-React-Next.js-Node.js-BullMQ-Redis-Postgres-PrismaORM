@@ -74,10 +74,3 @@ The project follows a decoupled architecture for maximum reliability and perform
 ├── docker-compose.yml # Infra & Service Orchestration
 └── pnpm-workspace.yaml
 ```
-
-## 📜 License
-
-This project is for educational/personal use. Please ensure you comply with YouTube's Terms of Service.
-
----
-Built with ❤️ for the portfolio.
