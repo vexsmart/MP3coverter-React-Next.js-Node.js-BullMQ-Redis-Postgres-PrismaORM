@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* Refined color palette — deep ocean dark mode */
+  --color-bg-primary: oklch(0.13 0.02 260);
+  --color-bg-secondary: oklch(0.17 0.02 260);
+  --color-bg-card: oklch(0.20 0.02 260);
+  --color-bg-card-hover: oklch(0.23 0.02 260);
+  --color-bg-input: oklch(0.15 0.02 260);
+
+  --color-accent: oklch(0.70 0.18 190);
+  --color-accent-hover: oklch(0.75 0.20 190);
+  --color-accent-glow: oklch(0.70 0.18 190 / 0.3);
+  --color-accent-muted: oklch(0.60 0.12 190);
+
+  --color-success: oklch(0.72 0.19 155);
+  --color-warning: oklch(0.78 0.16 75);
+  --color-error: oklch(0.65 0.20 25);
+
+  --color-text-primary: oklch(0.95 0.01 260);
+  --color-text-secondary: oklch(0.70 0.02 260);
+  --color-text-muted: oklch(0.50 0.02 260);
+
+  --color-border: oklch(0.28 0.02 260);
+  --color-border-subtle: oklch(0.22 0.02 260);
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+}
+
+/* === Base Styles === */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+
+/* === Glass Effect === */
+.glass {
+  background: oklch(0.18 0.02 260 / 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.glass-strong {
+  background: oklch(0.20 0.02 260 / 0.8);
+  backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid var(--color-border);
+}
+
+/* === Gradient backgrounds === */
+.bg-gradient-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, oklch(0.30 0.12 190 / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, oklch(0.25 0.10 260 / 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, oklch(0.20 0.08 300 / 0.08) 0%, transparent 50%),
+    var(--color-bg-primary);
+}
+
+/* === Glow effect === */
+.glow-accent {
+  box-shadow: 0 0 20px var(--color-accent-glow), 0 0 60px oklch(0.70 0.18 190 / 0.1);
+}
+
+/* === Animations === */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 40px var(--color-accent-glow), 0 0 80px oklch(0.70 0.18 190 / 0.1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes progress-stripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-card) 25%,
+    var(--color-bg-card-hover) 50%,
+    var(--color-bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* === Selection === */
+::selection {
+  background: oklch(0.70 0.18 190 / 0.3);
+  color: var(--color-text-primary);
+}
